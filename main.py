@@ -8,7 +8,7 @@ app = FastAPI(
     description="An API that uses NASA POWER project data to estimate the potential CO2 emissions avoided by using solar panels.",
 )
 
-# --- Pydantic Models ---
+# Pydantic Models
 class CalculationResult(BaseModel):
     solar_insolation_kwh_per_m2_per_day: float = Field(..., description="Average solar energy received from NASA POWER data.")
     potential_energy_kwh_per_day: float = Field(..., description="Potential electricity generated per square meter of solar panel.")
@@ -22,7 +22,7 @@ class APIResponse(BaseModel):
     calculation_inputs: dict
     potential_carbon_avoidance: CalculationResult
 
-# --- Helper function to adjust coordinates ---
+# function
 def adjust_coordinates(lat: float, lon: float):
     # Reflect latitude if beyond poles
     while lat > 90 or lat < -90:
@@ -36,7 +36,7 @@ def adjust_coordinates(lat: float, lon: float):
 
     return lat, lon
 
-# --- Core Algorithm ---
+# Algorithm
 @app.get("/calculate_carbon_avoidance", response_model=APIResponse)
 async def get_carbon_avoidance(
     lat: float = Query(..., description="Latitude of the location."),
