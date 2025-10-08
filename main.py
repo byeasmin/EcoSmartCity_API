@@ -1,12 +1,23 @@
 import httpx
 from fastapi import FastAPI, HTTPException, Query
 from pydantic import BaseModel, Field
+from fastapi.middleware.cors import CORSMiddleware
 
 # Create the FastAPI app instance
 app = FastAPI(
     title="Carbon Avoidance Calculator API",
     description="An API that uses NASA POWER project data to estimate the potential CO2 emissions avoided by using solar panels.",
 )
+
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],  # Frontend origin
+    allow_credentials=True,
+    allow_methods=["*"],  # GET, POST, PUT, DELETE etc.
+    allow_headers=["*"],  # Allow any headers
+)
+
 
 # Pydantic Models
 class CalculationResult(BaseModel):
